@@ -108,7 +108,7 @@ that was.)*
 ```
 pip install pytapo
 ```
-`ffmpeg` must be on `PATH` — it is used **only** to transcode audio to A-law, never to mux.
+`ffmpeg` must be on `PATH` (or pass its location with `--ffmpeg`) — it is used **only** to transcode audio to A-law, never to mux.
 
 ## Usage
 
@@ -130,6 +130,21 @@ python tapo_hub_talk.py ... --file hello.mp3 --no-wake
 
 The two falsifier flags are deliberate: each reproduces one of the failure modes above on demand, so
 the findings can be checked rather than taken on trust.
+
+## Options
+
+| flag | default | what it does |
+|---|---|---|
+| `--hub` | required | the H200 hub's IP address |
+| `--device-id` | required | the camera's child device id (hex) |
+| `--file` | required | the audio file to speak |
+| `--password` | `$TAPO_CLOUD_PASSWORD` | your TP-Link cloud password; set `TAPO_CLOUD_PASSWORD` instead of passing it on the command line. Not needed with `--dry-run` |
+| `--port` | `8800` | the hub's stream port |
+| `--control-port` | `443` | the hub's control port |
+| `--mode` | `aec` | `aec`, `half_duplex` or `vad`. `aec` and `half_duplex` both work (see "What is not required") |
+| `--ffmpeg` | `ffmpeg` | the ffmpeg to use, if it isn't on `PATH` |
+| `--dry-run` | off | mux and report only; open no connection |
+| `--no-encrypt`, `--no-wake` | off | the falsifiers above |
 
 ## Warnings
 
